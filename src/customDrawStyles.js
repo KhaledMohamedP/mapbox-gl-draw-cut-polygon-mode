@@ -5,14 +5,22 @@ import {
 
 const highlightPropertyName = `user_${_highlightPropertyName}`;
 
+/// mapbox-gl-draw 1.5 draws active and inactive features in the same layers
+const polygonLayerIds = ["gl-draw-polygon-fill", "gl-draw-lines"];
+
+/// here "!has" is used cause the gl-draw supported that instead of ['!', ['has', ...]]
+const excludeHighlighted = (filter) =>
+  filter[0] === "all"
+    ? [...filter, ["!has", highlightPropertyName]]
+    : ["all", filter, ["!has", highlightPropertyName]];
+
 const customDrawStyles = (defaultStyle) =>
   defaultStyle
     .map((style) => {
-      if (style.id.endsWith("inactive")) {
+      if (style.id.endsWith("inactive") || polygonLayerIds.includes(style.id)) {
         return {
           ...style,
-          /// here "!has" is used cause the gl-draw supported that instead of ['!', ['has', ...]]
-          filter: [...style.filter, ["!has", highlightPropertyName]],
+          filter: excludeHighlighted(style.filter),
         };
       }
 

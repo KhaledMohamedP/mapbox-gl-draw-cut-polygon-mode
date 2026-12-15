@@ -1,4 +1,4 @@
-import {constants} from "@mapbox/mapbox-gl-draw";
+import MapboxDraw from "@mapbox/mapbox-gl-draw";
 import difference from "@turf/difference";
 
 import {
@@ -6,6 +6,8 @@ import {
   highlightPropertyName,
   defaultOptions,
 } from "./constants";
+
+const { constants } = MapboxDraw;
 
 const CutPolygonMode = {};
 

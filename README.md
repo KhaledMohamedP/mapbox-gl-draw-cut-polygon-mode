@@ -29,11 +29,12 @@ or use CDN:
 ```js
 import mapboxGl from "mapbox-gl";
 import MapboxDraw from "@mapbox/mapbox-gl-draw";
-import defaultDrawStyle from "@mapbox/mapbox-gl-draw/src/lib/theme";
 
 import CutPolygonMode, {
   drawStyles as cutPolygonDrawStyles,
 } from "mapbox-gl-draw-cut-polygon-mode";
+
+const defaultDrawStyle = MapboxDraw.lib.theme;
 
 const map = new mapboxgl.Map({
   container: "map",
@@ -57,9 +58,17 @@ map.addControl(draw);
 draw.changeMode("cut_polygon");
 ```
 
-> The syntax used here is because `mapbox-gl-draw-cut-polygon-mode` needs to modify the modes object and also the `styles` object passed to the `mapbox-gl-draw` becuase this package uses [`mapbox-gl-draw-passing-mode`](https://github.com/mhsattarian/mapbox-gl-draw-passing-mode) underneath (and adds this to modes object) and also needs to modify the styles to show the selected feature.
+> The syntax used here is because `mapbox-gl-draw-cut-polygon-mode` needs to modify the modes object and also the `styles` object passed to the `mapbox-gl-draw` becuase this package uses the polygon mode of [`mapbox-gl-draw-passing-mode`](https://github.com/mhsattarian/mapbox-gl-draw-passing-mode) underneath (a copy is included and added to the modes object) and also needs to modify the styles to show the selected feature.
 
 also, take a look at the [**example**](https://github.com/ReyhaneMasumi/mapbox-gl-draw-cut-polygon-mode/blob/main/demo/src/App.js) in the `demo` directory.
+
+### mapbox-gl-draw 1.5
+
+This package works with `mapbox-gl-draw` 1.4.3 and 1.5.
+
+The default theme of `mapbox-gl-draw` 1.5 draws every line in one layer (`gl-draw-lines`) with a data-driven `line-dasharray`. `mapbox-gl` supports that from version 2.3. On an older `mapbox-gl` the map rejects the layer and no lines are drawn, with or without this package. There, stay on `mapbox-gl-draw` 1.4.3 or pass styles with a constant `line-dasharray`.
+
+`mapbox-gl-draw` 1.5.0 and 1.5.1 have a dash expression that `mapbox-gl` 1 and 2 reject. 1.5.2 fixed it.
 
 ### note
 
@@ -71,7 +80,6 @@ There is an issue in `mapbox-gl-draw` which causes multi-features to have the sa
 
 import mapboxGl from 'mapbox-gl';
 import MapboxDraw from '@mapbox/mapbox-gl-draw';
-+ import defaultDrawStyle from "@mapbox/mapbox-gl-draw/src/lib/theme";
 
 - import SplitPolygonMode from 'mapbox-gl-draw-split-polygon-mode';
 - import mapboxGlDrawPassingMode from 'mapbox-gl-draw-passing-mode';
@@ -79,6 +87,8 @@ import MapboxDraw from '@mapbox/mapbox-gl-draw';
 + import SplitPolygonMode, {
 +   drawStyles as cutPolygonDrawStyles,
 + } from "mapbox-gl-draw-split-polygon-mode";
+
++ const defaultDrawStyle = MapboxDraw.lib.theme;
 
 
 draw = new MapboxDraw({

@@ -36,8 +36,7 @@
     "rollup": "^3.2.5"
   },
   "peerDependencies": {
-    "@mapbox/mapbox-gl-draw": "^1.4.3",
-    "mapbox-gl-draw-passing-mode": "^2.2.2"
+    "@mapbox/mapbox-gl-draw": "^1.4.3"
   },
   "dependencies": {
     "@turf/turf": "5.1.6"
